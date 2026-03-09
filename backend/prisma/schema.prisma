@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  age           String?
+  gender        String?
+  heightCm      Int?
+  weightKg      Int?
+  region        String?
+  dietHabit     Json?
+  dietGoal      Json?
+  profileFilled Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
